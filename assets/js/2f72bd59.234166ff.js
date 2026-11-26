@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkwebsite=globalThis.webpackChunkwebsite||[]).push([[5832],{9990:e=>{e.exports=JSON.parse('{"metadata":{"permalink":"/changelog","page":1,"postsPerPage":10,"totalPages":4,"totalCount":31,"nextPage":"/changelog/page/2","blogDescription":"Release notes for Thumbnailer","blogTitle":"Thumbnailer Changelog"}}')}}]);
