@@ -54,6 +54,9 @@ const config = {
             description: 'Release notes for Thumbnailer',
           },
         },
+        googleTagManager: {
+          containerId: 'GTM-M6BDX4SL',
+        },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
