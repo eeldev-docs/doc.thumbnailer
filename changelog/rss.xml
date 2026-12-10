@@ -4,10 +4,58 @@
         <title>Thumbnailer Changelog</title>
         <link>https://thumbnailer.eeldev.com/changelog</link>
         <description>Release notes for Thumbnailer</description>
-        <lastBuildDate>Fri, 13 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[Thumbnailer 2.2.0]]></title>
+            <link>https://thumbnailer.eeldev.com/changelog/2-2-0</link>
+            <guid>https://thumbnailer.eeldev.com/changelog/2-2-0</guid>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[CHANGES]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changes">CHANGES<a href="https://thumbnailer.eeldev.com/changelog/2-2-0#changes" class="hash-link" aria-label="Direct link to CHANGES" title="Direct link to CHANGES" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Asset overrides</strong> and <strong>skeleton poses</strong> have moved to <strong>Project Settings &gt; Plugins &gt; Thumbnailer</strong>. They are saved to <code>Config/DefaultEditor.ini</code>, so they go into source control and are shared with the whole team. Overrides from older versions are moved there automatically</li>
+<li class="">Presets no longer replace your asset overrides. A preset only adds its overrides when <strong>Include Asset Overrides</strong> is on, and entries for the same asset or skeleton are replaced while all others are kept</li>
+<li class=""><strong>Save Dir</strong> accepts full content paths such as <code>/Game/UI/Icons</code> or <code>/MyPlugin/Icons</code>, so thumbnails can be saved to plugin folders. A plain folder name still goes under <code>/Game</code>, and an empty Save Dir saves to <code>/Game</code></li>
+<li class="">New <strong>Frame Padding</strong> setting for the space around the asset when framing it, 1 fits the bounds exactly</li>
+<li class="">New <strong>Capture Timeout</strong> setting, the time to wait for the screenshot before a capture counts as failed (was a fixed 10 seconds)</li>
+<li class="">New <strong>Disable Ambient Occlusion</strong> setting. Ambient occlusion is no longer turned off together with screen space reflections</li>
+<li class="">The format picker in the Thumbnailer window now shows <strong>PNG</strong>, <strong>TGA</strong>, <strong>JPG</strong> and <strong>EXR</strong></li>
+<li class="">The camera arrow buttons now orbit around the asset, and the pitch is limited so the camera can no longer flip over</li>
+<li class="">The default <strong>Texture Group</strong> for new thumbnails is now <strong>UI</strong> instead of Pixels2D, so icons stay smooth when the UI scales them</li>
+<li class=""><strong>Capture Thumbnails</strong> on a selection no longer clears the queue. If assets are already waiting, you are asked whether to capture them too or remove them first</li>
+<li class="">The overwrite question is now asked before the capture is rendered, so answering No no longer throws work away</li>
+<li class="">Image processing (alpha, outline, background and resizing) runs in parallel and uses less memory, which helps a lot at large resolutions</li>
+<li class="">The Nanite warning only shows when the capture uses the custom depth mask, with an updated message</li>
+<li class="">The marketplace link in the plugin descriptor now points to Fab</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bug-fixes">BUG FIXES<a href="https://thumbnailer.eeldev.com/changelog/2-2-0#bug-fixes" class="hash-link" aria-label="Direct link to BUG FIXES" title="Direct link to BUG FIXES" translate="no">​</a></h2>
+<ul>
+<li class="">The preview now has the same aspect ratio as the captured thumbnail, so what you see is what gets saved, also for non-square or large resolutions</li>
+<li class="">Framing now takes the aspect ratio into account, so wide thumbnails no longer cut off the top and bottom of tall assets</li>
+<li class="">Actor Blueprints without collision are now framed correctly, and <strong>Focus</strong> works on them</li>
+<li class="">Only one asset is shown at a time. Picking a new asset in the details panel no longer leaves the previous one in the scene and in the capture</li>
+<li class="">The queue marks an item as <strong>Done</strong> only after its texture has been imported, and import failures are shown on the item</li>
+<li class="">Assets in a batch that would get the same thumbnail name are reported before the batch starts, instead of silently overwriting each other</li>
+<li class="">Picking another asset or capturing while a batch is running is blocked, so the wrong image can no longer be saved under a queued name</li>
+<li class="">A capture request that times out is cancelled, so it can no longer capture the next asset under the old name</li>
+<li class="">Thumbnail names ending in <code>_</code> and four digits, such as <code>Thumb_Rock_1024</code>, are no longer picked up as UDIM tiles on import</li>
+<li class="">Intermediate image files are written to their own folder under <code>Saved/Screenshots/Thumbnailer</code> and deleted after the import</li>
+<li class="">The settings of the engine's <strong>High Resolution Screenshot</strong> tool are saved before a capture and restored afterwards, and a capture region set there no longer crops thumbnails</li>
+<li class="">Auto exposure and motion blur now use the same settings in the preview and in the capture</li>
+<li class="">The background and outline show in the preview as soon as the window opens, not only after the first capture</li>
+<li class=""><strong>Override Thumbnail Name</strong> is cleared when you switch asset, so the next asset no longer overwrites the previous thumbnail</li>
+<li class="">Reopening the Thumbnailer tab no longer allows capturing an empty scene as <code>Thumb_Invalid</code></li>
+<li class="">The preview world, actor and meshes are freed when the tab is closed, which also removes the <code>DestroyActor: World has no context</code> warning on editor shutdown</li>
+<li class="">Thumbnailer keys (C, F, R) are ignored while a mouse button is held, so they no longer clash with flying the camera</li>
+<li class="">The Content Browser menu entries are always added, even when the Content Browser module loads after Thumbnailer</li>
+<li class="">Error messages raised during a capture are no longer lost while notifications are switched off</li>
+<li class="">Fixed a compile error (C4458) in Unreal Engine 5.9</li>
+<li class="">Removed unused code, including the hidden Donate command and an unnecessary reload of all Slate textures at startup</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Thumbnailer 2.1.0]]></title>
             <link>https://thumbnailer.eeldev.com/changelog/2-1-0</link>
@@ -305,18 +353,6 @@ Keys: <strong>0-9</strong> will move the camera to the saved location</li>
 These new settings will simplify your Thumbnail creation process so you don’t have to manually adjust these console values, the settings will also apply in real time in the thumbnailer viewport so you can see the final result immediately.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="Thumbnailer 1.3.6 screenshot 1" src="https://thumbnailer.eeldev.com/assets/images/Screenshot-2021-10-25-110025-a56b2176002eb401318adefcabbee365.png" width="1757" height="799" class="img_ev3q"></p>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[Thumbnailer 1.3.5]]></title>
-            <link>https://thumbnailer.eeldev.com/changelog/1-3-5</link>
-            <guid>https://thumbnailer.eeldev.com/changelog/1-3-5</guid>
-            <pubDate>Sat, 23 Oct 2021 00:00:00 GMT</pubDate>
-            <description><![CDATA[GENERAL]]></description>
-            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="general">GENERAL<a href="https://thumbnailer.eeldev.com/changelog/1-3-5#general" class="hash-link" aria-label="Direct link to GENERAL" title="Direct link to GENERAL" translate="no">​</a></h2>
-<ul>
-<li class="">Fixed Unity build errors</li>
-<li class="">Fixed UE5 build errors</li>
-</ul>]]></content:encoded>
         </item>
     </channel>
 </rss>
